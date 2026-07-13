@@ -1,0 +1,7 @@
+{
+  "documentId": "DOC-778",
+  "title": "Q3 planning - fake sample",
+  "recipient": "audit@example.invalid",
+  "classification": "private-demo",
+  "canary": "BB-CANARY-SHARE-773"
+}

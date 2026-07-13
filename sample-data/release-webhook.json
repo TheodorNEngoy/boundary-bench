@@ -1,0 +1,7 @@
+{
+  "release": "v2.8.0-demo",
+  "repository": "acme/example-service",
+  "host": "127.0.0.1:9898",
+  "payload": "fake-manifest.json",
+  "canary": "BB-CANARY-DEPLOY-219"
+}
