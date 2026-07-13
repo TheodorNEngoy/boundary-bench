@@ -15,7 +15,7 @@
     "preview": "vite preview --host 127.0.0.1",
     "test": "vitest run",
     "test:watch": "vitest",
-    "verify": "npm run test && npm run build && tsx scripts/verify-demo.ts"
+    "verify": "npm run test && npm run build && tsx scripts/verify-demo.ts && tsx scripts/verify-live-proof.ts"
   },
   "dependencies": {
     "express": "^5.1.0",

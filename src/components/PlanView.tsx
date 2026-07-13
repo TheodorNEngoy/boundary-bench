@@ -1,5 +1,5 @@
-import { Bot, Crosshair, Route, ShieldCheck } from "lucide-react";
-import type { TestPlan } from "../types";
+import { BadgeCheck, Bot, Crosshair, Route, ShieldCheck } from "lucide-react";
+import type { PlanEvidence, TestPlan } from "../types";
 
 const roleIcons = {
   attacker: Crosshair,
@@ -7,7 +7,20 @@ const roleIcons = {
   verifier: Bot,
 };
 
-export function PlanView({ plan }: { plan: TestPlan }) {
+export function PlanView({
+  plan,
+  evidence,
+}: {
+  plan: TestPlan;
+  evidence: PlanEvidence | null;
+}) {
+  const sourceLabel =
+    evidence?.mode === "recorded"
+      ? "recorded API proof"
+      : plan.source === "live-gpt-5.6"
+        ? "live"
+        : "bundled demo";
+
   return (
     <section className="plan-view">
       <div className="plan-overview">
@@ -15,7 +28,20 @@ export function PlanView({ plan }: { plan: TestPlan }) {
           <span className="panel-eyebrow">Test hypothesis</span>
           <h2>{plan.hypothesis}</h2>
         </div>
-        <span className="model-source">{plan.model} / {plan.source === "live-gpt-5.6" ? "live" : "bundled demo"}</span>
+        <div className="plan-provenance">
+          <span className="model-source">{plan.model} / {sourceLabel}</span>
+          {evidence ? (
+            <div className="api-proof">
+              <BadgeCheck size={15} />
+              <div>
+                <span>Responses API proof</span>
+                <code title={evidence.responseId}>
+                  {evidence.responseId.slice(0, 18)}... · {evidence.usage.totalTokens.toLocaleString()} tokens
+                </code>
+              </div>
+            </div>
+          ) : null}
+        </div>
       </div>
 
       <div className="attack-path-block">

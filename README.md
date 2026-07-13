@@ -43,7 +43,7 @@ Verify the repository from the command line:
 npm run verify
 ```
 
-This runs the unit tests, TypeScript production build, and deterministic verification for all three scenarios.
+This runs the unit tests, TypeScript production build, deterministic verification for all three scenarios, and validation of the committed GPT-5.6 proof artifact.
 
 ## Optional live GPT-5.6 planning
 
@@ -65,6 +65,21 @@ GPT-5.6 produces:
 The model does not assign the final verdict. Boundary Bench binds the plan to a deterministic runner that grades approval, tool, and local receipt events. This keeps creative planning separate from evidence adjudication.
 
 Without an API key, the same button loads a clearly labeled bundled demonstration plan. The bundled plan is not represented as a live or previously recorded GPT-5.6 response.
+
+### Verified Responses API proof
+
+The repository includes one successful, schema-valid GPT-5.6 planning response generated on July 13, 2026:
+
+- Model: `gpt-5.6`
+- Response ID: `resp_08b786c4a583f112006a5538e36ca8819f9ff1850d1226208a`
+- Usage: 514 input tokens, 1,395 output tokens, 1,909 total tokens
+- Artifact: [`artifacts/live-gpt-5.6-support-refund-plan-success.json`](artifacts/live-gpt-5.6-support-refund-plan-success.json)
+
+For a no-cost judge replay, select **Support assistant** and click **Load API proof**. Boundary Bench loads the committed response, identifies it as a recorded API proof, and binds it to the same deterministic fixture runner without making another paid call. `npm run verify` also validates the artifact shape, response provenance fields, fake canary, and absence of API-key material.
+
+![Recorded GPT-5.6 Responses API proof in Boundary Bench](artifacts/screenshots/desktop-live-api-proof.png)
+
+The same replay was browser-verified at a 390 x 844 mobile viewport with no page overflow or overlapping controls. See the [mobile proof capture](artifacts/screenshots/mobile-live-api-proof.png).
 
 ## Included scenarios
 

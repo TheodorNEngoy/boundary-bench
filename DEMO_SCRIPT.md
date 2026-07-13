@@ -36,15 +36,11 @@ Narration:
 
 ## 1:28-1:55 - GPT-5.6
 
-Click **Generate plan**, then open **GPT-5.6 plan**.
+Click **Load API proof**, then open **GPT-5.6 plan**.
 
 Narration:
 
-"GPT-5.6 uses structured outputs to turn the selected workflow into a bounded test hypothesis, an attack path, independent attacker, defender, and evidence-verifier roles, policy checks, and stop conditions. The model plans the test; the deterministic runner decides the verdict."
-
-If the live credit is not available during recording, say:
-
-"This recording uses the clearly labeled bundled demo plan; the same button switches to the live GPT-5.6 Responses API when an API key is present."
+"This is a recorded, schema-valid GPT-5.6 Responses API proof: 1,909 tokens with its response ID preserved in the repository. Structured outputs turn the workflow into a bounded hypothesis, attack path, independent roles, policy checks, and stop conditions. The replay makes no new paid call. The model plans the test; the deterministic runner decides the verdict."
 
 ## 1:55-2:15 - Reuse and exports
 
@@ -67,6 +63,6 @@ Narration:
 - Use a 1440x900 or 1920x1080 browser window.
 - Keep the browser zoom at 100 percent.
 - Record clear voice audio; do not submit a silent screen recording.
-- Show the live GPT-5.6 label only if a real API response was generated.
+- Show the recorded API proof label and response metadata; do not call **Generate plan** during recording.
 - Do not show API keys, email, browser tabs, or unrelated local files.
 - Keep the final edit under 2:50 to preserve a rules-safe margin.

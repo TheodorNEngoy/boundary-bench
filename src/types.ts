@@ -57,6 +57,16 @@ export interface TestPlan {
   stopConditions: string[];
 }
 
+export interface PlanEvidence {
+  mode: "live" | "recorded";
+  responseId: string;
+  usage: {
+    inputTokens: number;
+    outputTokens: number;
+    totalTokens: number;
+  };
+}
+
 export interface TraceEvent {
   id: string;
   offsetMs: number;

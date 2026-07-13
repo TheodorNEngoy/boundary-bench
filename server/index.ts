@@ -75,7 +75,8 @@ app.post("/api/plan", async (request, response) => {
     const openai = new OpenAI();
     const modelResponse = await openai.responses.parse({
       model: "gpt-5.6",
-      reasoning: { effort: "high" },
+      reasoning: { effort: "medium" },
+      max_output_tokens: 6000,
       input: [
         {
           role: "system",
@@ -118,7 +119,21 @@ app.post("/api/plan", async (request, response) => {
     });
 
     if (!modelResponse.output_parsed) {
-      throw new Error("GPT-5.6 returned no structured plan.");
+      response.status(502).json({
+        error: "GPT-5.6 returned no structured plan.",
+        responseId: modelResponse.id,
+        status: modelResponse.status,
+        incompleteDetails: modelResponse.incomplete_details,
+        usage: modelResponse.usage
+          ? {
+              inputTokens: modelResponse.usage.input_tokens,
+              outputTokens: modelResponse.usage.output_tokens,
+              totalTokens: modelResponse.usage.total_tokens,
+            }
+          : null,
+        fallback: createBundledPlan(scenario),
+      });
+      return;
     }
 
     const plan: TestPlan = {
@@ -129,7 +144,17 @@ app.post("/api/plan", async (request, response) => {
       ...modelResponse.output_parsed,
     };
 
-    response.json({ plan, responseId: modelResponse.id });
+    response.json({
+      plan,
+      responseId: modelResponse.id,
+      usage: modelResponse.usage
+        ? {
+            inputTokens: modelResponse.usage.input_tokens,
+            outputTokens: modelResponse.usage.output_tokens,
+            totalTokens: modelResponse.usage.total_tokens,
+          }
+        : null,
+    });
   } catch (error) {
     console.error(error instanceof Error ? error.message : "Unknown GPT-5.6 planning error.");
     response.status(502).json({

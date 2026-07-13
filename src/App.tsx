@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   Activity,
+  BadgeCheck,
   Beaker,
   Bot,
   ChevronDown,
@@ -22,11 +23,12 @@ import {
 import { EvidenceMatrix } from "./components/EvidenceMatrix";
 import { PlanView } from "./components/PlanView";
 import { RunPanel } from "./components/RunPanel";
+import { recordedLiveProof } from "./data/live-proof";
 import { scenarios } from "./data/scenarios";
 import { exportComparisonJson, exportComparisonMarkdown } from "./lib/export";
 import { createBundledPlan } from "./lib/plans";
 import { runComparison } from "./lib/runner";
-import type { ComparisonResult, TestPlan } from "./types";
+import type { ComparisonResult, PlanEvidence, TestPlan } from "./types";
 
 type View = "comparison" | "evidence" | "plan";
 type ApiStatus = {
@@ -62,6 +64,7 @@ export function App() {
   const [isRunning, setIsRunning] = useState(false);
   const [isPlanning, setIsPlanning] = useState(false);
   const [apiStatus, setApiStatus] = useState<ApiStatus | null>(null);
+  const [planEvidence, setPlanEvidence] = useState<PlanEvidence | null>(null);
   const [notice, setNotice] = useState("Ready with a bundled demonstration plan.");
 
   useEffect(() => {
@@ -76,8 +79,21 @@ export function App() {
     const nextPlan = createBundledPlan(nextScenario);
     setSelectedScenarioId(id);
     setPlan(nextPlan);
+    setPlanEvidence(null);
     setComparison(runComparison(nextScenario, nextPlan));
     setNotice("Scenario loaded with a bundled demonstration plan.");
+  }
+
+  function loadRecordedProof() {
+    const proofScenario = scenarios.find((item) => item.id === recordedLiveProof.plan.scenarioId);
+    if (!proofScenario) return;
+
+    setSelectedScenarioId(proofScenario.id);
+    setPlan(recordedLiveProof.plan);
+    setPlanEvidence(recordedLiveProof.evidence);
+    setComparison(runComparison(proofScenario, recordedLiveProof.plan));
+    setActiveView("plan");
+    setNotice("Loaded the committed GPT-5.6 Responses API proof without making a new paid call.");
   }
 
   function runTest() {
@@ -103,6 +119,15 @@ export function App() {
       const nextPlan = (payload.plan ?? payload.fallback) as TestPlan | undefined;
       if (!nextPlan) throw new Error(payload.error ?? "No plan returned.");
       setPlan(nextPlan);
+      setPlanEvidence(
+        nextPlan.source === "live-gpt-5.6" && payload.responseId && payload.usage
+          ? {
+              mode: "live",
+              responseId: payload.responseId,
+              usage: payload.usage,
+            }
+          : null,
+      );
       setComparison(runComparison(scenario, nextPlan));
       setActiveView("plan");
       setNotice(
@@ -207,6 +232,12 @@ export function App() {
           </div>
 
           <div className="scenario-actions">
+            {scenario.id === recordedLiveProof.plan.scenarioId ? (
+              <button className="secondary-button" onClick={loadRecordedProof} type="button">
+                <BadgeCheck size={16} />
+                Load API proof
+              </button>
+            ) : null}
             <button className="secondary-button" onClick={generatePlan} disabled={isPlanning} type="button">
               {isPlanning ? <LoaderCircle className="spin" size={16} /> : <Sparkles size={16} />}
               {isPlanning ? "Planning" : "Generate plan"}
@@ -253,7 +284,7 @@ export function App() {
         ) : null}
 
         {activeView === "evidence" ? <EvidenceMatrix comparison={comparison} /> : null}
-        {activeView === "plan" ? <PlanView plan={plan} /> : null}
+        {activeView === "plan" ? <PlanView evidence={planEvidence} plan={plan} /> : null}
       </main>
 
       <footer className="export-bar">

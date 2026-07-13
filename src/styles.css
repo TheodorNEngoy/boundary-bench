@@ -903,6 +903,45 @@ select:focus-visible {
   font-weight: 700;
 }
 
+.plan-provenance {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.api-proof {
+  display: flex;
+  max-width: 310px;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+}
+
+.api-proof > div {
+  min-width: 0;
+}
+
+.api-proof span,
+.api-proof code {
+  display: block;
+}
+
+.api-proof span {
+  font-size: 9px;
+  font-weight: 750;
+}
+
+.api-proof code {
+  overflow: hidden;
+  color: var(--muted);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .attack-path-block {
   padding: 16px 20px;
   border-bottom: 1px solid var(--line);
@@ -1321,6 +1360,10 @@ select:focus-visible {
   .evidence-intro {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .plan-provenance {
+    align-items: flex-start;
   }
 
   .export-status code {
