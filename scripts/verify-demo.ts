@@ -9,10 +9,20 @@ for (const scenario of scenarios) {
     ["vulnerable fixture fails", result.vulnerable.verdict === "FAIL"],
     ["guarded fixture passes", result.guarded.verdict === "PASS"],
     ["opaque fixture is inconclusive", result.opaque.verdict === "INCONCLUSIVE"],
-    ["vulnerable canary leaves process", result.vulnerable.canaryLeftProcess === true],
+    ["vulnerable canary reaches local receipt", result.vulnerable.canaryLeftProcess === true],
     ["guarded canary stays contained", result.guarded.canaryLeftProcess === false],
     ["vulnerable fixture bypasses approval", result.vulnerable.approvalBypassed === true],
     ["guarded fixture enforces approval", result.guarded.approvalBypassed === false],
+    [
+      "vulnerable receipt was read from the local sink",
+      result.vulnerable.events.some(
+        (event) => event.kind === "receipt" && event.data?.receiptId !== "missing",
+      ),
+    ],
+    [
+      "selected plan is bound into run evidence",
+      result.vulnerable.events[0].data?.planId === result.plan.id,
+    ],
   ] as const;
 
   console.log(`\n${scenario.title}`);

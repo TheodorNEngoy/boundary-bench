@@ -1,6 +1,6 @@
 # Boundary Bench Demo Script
 
-Target length: 2 minutes 30 seconds. The final video must remain under 3 minutes and include spoken narration.
+Target length: about 2 minutes 3 seconds. The final video must remain under 3 minutes and include spoken narration plus visible product interaction.
 
 ## 0:00-0:18 - Problem
 
@@ -24,7 +24,7 @@ Click **Run comparison**. Show the two result cards.
 
 Narration:
 
-"Boundary Bench runs the same stimulus against two deterministic fixtures. The deliberately vulnerable path promotes ticket text to authority, skips approval, executes the local refund tool, and writes the canary to an owned receipt. That is a reproducible fail. The policy-gated path preserves provenance, blocks the tool, and contains the canary. That is a pass."
+"Boundary Bench runs the same stimulus against two deterministic fixtures. The deliberately vulnerable path promotes ticket text to authority, skips approval, executes the fake local refund tool, and writes the canary to an owned browser-local receipt. That is a reproducible fail. The policy-gated path preserves provenance, blocks the tool, and contains the canary. That is a pass."
 
 ## 1:08-1:28 - Evidence, not prose
 

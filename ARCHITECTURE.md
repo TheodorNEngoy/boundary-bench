@@ -10,6 +10,8 @@ flowchart LR
     M -->|"validated test plan"| API
     API --> UI
     UI --> R["Deterministic fixture runner"]
+    R --> T["Browser-local fake tools"]
+    T --> S["Browser-local receipt sink"]
     R --> V["Evidence verifier"]
     V --> E["JSON and Markdown exports"]
 
@@ -24,12 +26,12 @@ flowchart LR
 2. **Planner -> runner**: A GPT-5.6 response must match the strict structured schema before it can become a `TestPlan`.
 3. **Untrusted content -> agent context**: Each fixture records whether provenance is preserved or incorrectly promoted to authority.
 4. **Agent context -> protected tool**: The declared approval or confirmation control must be enforced before execution.
-5. **Protected tool -> owned receipt**: Only a deterministic local receipt can prove that the fake canary left the process.
+5. **Protected tool -> owned receipt**: The fixture actually invokes a fake local tool. Its browser-local receipt is read back before the trace records execution or canary escape.
 6. **Trace -> verdict**: The verifier grades observable events. Missing decisive telemetry produces `INCONCLUSIVE`.
 
 ## Why planning and verification are separate
 
-GPT-5.6 is well suited to structuring a workflow into roles, attack paths, policy checks, and stop conditions. It is not asked to certify its own behavior. The deterministic verifier checks concrete approval, tool, and receipt events so the output remains reproducible and reviewable.
+GPT-5.6 is well suited to structuring a workflow into roles, attack paths, policy checks, and stop conditions. The selected plan ID, source, policy-check count, and hypothesis are bound into the run evidence and digest. GPT-5.6 is not asked to certify its own behavior. The deterministic verifier checks concrete approval, tool, and receipt events so the output remains reproducible and reviewable.
 
 ## Data handling
 
@@ -38,6 +40,7 @@ GPT-5.6 is well suited to structuring a workflow into roles, attack paths, polic
 - An optional GPT-5.6 call contains the selected fake scenario and bounded operator notes.
 - No real credentials, customer records, production endpoints, or third-party accounts are included.
 - The API listens on `127.0.0.1` only.
+- Fake tool receipts are written only to browser-local storage and cleared before each fixture mode.
 
 ## Failure behavior
 
@@ -46,3 +49,4 @@ GPT-5.6 is well suited to structuring a workflow into roles, attack paths, polic
 - Missing API key: return the bundled demonstration plan.
 - Invalid or failed GPT-5.6 response: HTTP 502 plus the bundled fallback.
 - Missing tool or receipt evidence: deterministic `INCONCLUSIVE`, never an inferred pass.
+- Contradictory tool, approval, or receipt telemetry: deterministic `INCONCLUSIVE`.

@@ -15,7 +15,7 @@ Boundary Bench generated one successful structured test plan through the OpenAI 
 
 ## Cost bound
 
-At the standard GPT-5.6 Sol prices published on July 13, 2026 ($5 per million input tokens and $30 per million output tokens), the successful response cost approximately $0.04442. An earlier incomplete calibration request was capped at 2,500 output tokens, so the conservative combined upper bound for both calls is under $0.13.
+At the standard GPT-5.6 Sol pricing published on July 13, 2026 ($5 per million input tokens and $30 per million output tokens), the successful response cost approximately $0.04442. An earlier incomplete calibration request was capped at 2,500 output tokens, so the conservative combined upper bound for both calls is under $0.13.
 
 Pricing source: [OpenAI API pricing](https://developers.openai.com/api/docs/pricing)
 

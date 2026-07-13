@@ -109,6 +109,17 @@ export function App() {
   async function generatePlan() {
     setIsPlanning(true);
     setNotice("Asking GPT-5.6 for one bounded structured test plan...");
+    if (!apiStatus) {
+      const nextPlan = createBundledPlan(scenario);
+      setPlan(nextPlan);
+      setPlanEvidence(null);
+      setComparison(runComparison(scenario, nextPlan));
+      setActiveView("plan");
+      setNotice("Live API is unavailable in this static judge demo. Loaded the bundled plan.");
+      setIsPlanning(false);
+      return;
+    }
+
     try {
       const response = await fetch("/api/plan", {
         method: "POST",
@@ -136,7 +147,16 @@ export function App() {
           : "No API key found. Loaded the bundled demonstration plan instead.",
       );
     } catch (error) {
-      setNotice(error instanceof Error ? error.message : "Plan generation failed.");
+      const fallback = createBundledPlan(scenario);
+      setPlan(fallback);
+      setPlanEvidence(null);
+      setComparison(runComparison(scenario, fallback));
+      setActiveView("plan");
+      setNotice(
+        error instanceof Error
+          ? `Live planning unavailable (${error.message}). Loaded the bundled plan.`
+          : "Live planning unavailable. Loaded the bundled plan.",
+      );
     } finally {
       setIsPlanning(false);
     }
