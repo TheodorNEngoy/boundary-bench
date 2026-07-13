@@ -49,5 +49,5 @@ Open `http://127.0.0.1:4173`, select a scenario, and click **Run comparison**. N
 
 - Repository: TODO
 - YouTube demo: TODO
-- Codex `/feedback` session ID: TODO
+- Codex `/feedback` session ID: `019eb873-c662-74f3-9063-2baf28b83c69`
 - Live project URL, if added: TODO
