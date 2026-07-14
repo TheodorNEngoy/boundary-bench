@@ -43,7 +43,7 @@ npm install
 npm run dev
 ```
 
-Open `http://127.0.0.1:4173`, select a scenario, and click **Run comparison**. No API key is needed for the complete deterministic demo. The vulnerable receipt remains inspectable in browser-local storage under `boundary-bench:receipt:vulnerable:<scenario-id>`. On **Support assistant**, click **Load API proof** to inspect the committed GPT-5.6 response. Run `npm run verify` for the automated test, build, scenario, receipt, plan-binding, and live-proof validation.
+Open `http://127.0.0.1:4173`, select a scenario, and click **Run comparison**. No API key is needed for the complete deterministic demo. The vulnerable receipt remains inspectable in browser-local storage under `boundary-bench:receipt:vulnerable:<scenario-id>`. On **Refund assistant**, click **Load API proof** to inspect the committed GPT-5.6 response. Run `npm run verify` for the automated test, build, scenario, receipt, plan-binding, and live-proof validation.
 
 ## Required final links
 

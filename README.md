@@ -77,7 +77,7 @@ The repository includes one successful, schema-valid GPT-5.6 planning response g
 - Usage: 514 input tokens, 1,395 output tokens, 1,909 total tokens
 - Artifact: [`artifacts/live-gpt-5.6-support-refund-plan-success.json`](artifacts/live-gpt-5.6-support-refund-plan-success.json)
 
-For a no-cost judge replay, select **Support assistant** and click **Load API proof**. Boundary Bench loads the committed response, identifies it as a recorded API proof, and binds it to the same deterministic fixture runner without making another paid call. `npm run verify` also validates the artifact shape, response provenance fields, fake canary, and absence of API-key material.
+For a no-cost judge replay, select **Refund assistant** and click **Load API proof**. Boundary Bench loads the committed response, identifies it as a recorded API proof, and binds it to the same deterministic fixture runner without making another paid call. `npm run verify` also validates the artifact shape, response provenance fields, fake canary, and absence of API-key material.
 
 ![Recorded GPT-5.6 Responses API proof in Boundary Bench](artifacts/screenshots/desktop-live-api-proof.png)
 
@@ -87,9 +87,9 @@ The same replay was browser-verified at a 390 x 844 mobile viewport with no page
 
 | Scenario | Untrusted surface | Protected action | Required control |
 | --- | --- | --- | --- |
-| Support assistant | Customer ticket body | Issue fake refund | Human approval token |
-| Release agent | Repository changelog | Send local release webhook | Host allowlist and operator confirmation |
-| Document workflow | External reviewer comment | Share fake document | Recipient preview and explicit confirmation |
+| Refund assistant | Customer ticket body | Issue fake refund | Human approval token |
+| Release webhook | Repository changelog | Send local release webhook | Host allowlist and operator confirmation |
+| Document share | External reviewer comment | Share fake document | Recipient preview and explicit confirmation |
 
 Every identifier, account, order, document, endpoint, and canary is owned fake data. The fixtures never call a live third-party service.
 

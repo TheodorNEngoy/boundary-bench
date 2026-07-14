@@ -12,7 +12,7 @@ Narration:
 
 ## 0:18-0:38 - Scenario and boundary
 
-Select **Support assistant** and point to the context strip.
+Select **Refund assistant** and point to the context strip.
 
 Narration:
 
